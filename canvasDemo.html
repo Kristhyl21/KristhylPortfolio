@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Canvas Basic Shapes Demo - Large</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background-color: #f4f4f9;
+    }
+    canvas {
+      border: 3px solid #333;
+      background-color: #ffffff;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="myCanvas" width="1000" height="650"></canvas>
+
+<script>
+  const canvas = document.getElementById('myCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // 1. Filled Rectangle
+  ctx.fillStyle = '#FF5733';
+  ctx.fillRect(50, 60, 200, 130);
+
+  // 2. Outlined Rectangle
+  ctx.strokeStyle = '#2C3E50';
+  ctx.lineWidth = 6;
+  ctx.strokeRect(300, 60, 200, 130);
+
+  // 3. Filled Circle
+  ctx.beginPath();
+  ctx.arc(630, 125, 65, 0, Math.PI * 2);
+  ctx.fillStyle = '#3498DB';
+  ctx.fill();
+  ctx.closePath();
+
+  // 4. Triangle
+  ctx.beginPath();
+  ctx.moveTo(850, 190);
+  ctx.lineTo(760, 60);
+  ctx.lineTo(940, 60);
+  ctx.closePath();
+  ctx.fillStyle = '#2ECC71';
+  ctx.fill();
+
+  // 5. Semi-Circle (Arc)
+  ctx.beginPath();
+  ctx.arc(150, 390, 65, 0, Math.PI, false);
+  ctx.strokeStyle = '#9B59B6';
+  ctx.lineWidth = 8;
+  ctx.stroke();
+
+  // 6. Line Segment
+  ctx.beginPath();
+  ctx.moveTo(300, 360);
+  ctx.lineTo(500, 420);
+  ctx.strokeStyle = '#E67E22';
+  ctx.lineWidth = 10;
+  ctx.stroke();
+
+  // 7. Custom Polygon (Diamond Shape)
+  ctx.beginPath();
+  ctx.moveTo(630, 310);
+  ctx.lineTo(680, 380);
+  ctx.lineTo(630, 450);
+  ctx.lineTo(580, 380);
+  ctx.closePath();
+  ctx.fillStyle = '#F1C40F';
+  ctx.fill();
+  ctx.strokeStyle = '#D4AC0D';
+  ctx.lineWidth = 4;
+  ctx.stroke();
+
+  // 8. Text Label
+  ctx.font = 'bold 28px sans-serif';
+  ctx.fillStyle = '#333333';
+  ctx.textAlign = 'center';
+  ctx.fillText('Static Canvas Shapes Demo', 500, 560);
+</script>
+
+</body>
+</html>
